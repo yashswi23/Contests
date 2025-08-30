@@ -1,0 +1,23 @@
+class Solution {
+    public int getLeastFrequentDigit(int n) {
+        int[] freq = new int[10];
+
+        while(n>0){
+            int digit = n%10;
+            freq[digit]++;
+            n = n/10;
+        }
+
+        int minfreq = Integer.MAX_VALUE;
+        int result =-1;
+
+        for(int dig=0;dig<=9;dig++){
+            if(freq[dig]>0 && freq[dig]< minfreq){
+                minfreq = freq[dig];
+                result = dig;
+            }
+        }
+
+       return result;
+    }
+}©leetcode
